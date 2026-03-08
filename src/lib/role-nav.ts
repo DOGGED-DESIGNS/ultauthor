@@ -22,7 +22,11 @@ export const ROLE_NAV: Record<"AUTHOR" | "READER", SidebarLink[]> = {
   AUTHOR: [
     { title: "Add Category", href: "/dashboard/category", icon: BadgePlus },
     { title: "OnBoard Writers", href: "/dashboard/authors", icon: Signature },
-    { title: "Send News_Letter", href: "/dashboard/", icon: Newspaper },
+    {
+      title: "Send News_Letter",
+      href: "/dashboard/newsletter",
+      icon: Newspaper,
+    },
     { title: "Make Posts", href: "/dashboard/makeposts", icon: StickyNote },
   ],
 };

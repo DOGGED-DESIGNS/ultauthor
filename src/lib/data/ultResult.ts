@@ -18,6 +18,7 @@ export const ultCategory = async (category: string) => {
           id: true, // ✅ added
           title: true,
           status: true,
+          slug: true,
           featured: true,
           publishedAt: true,
           category: { select: { name: true } },
@@ -51,6 +52,7 @@ export const ultCategory = async (category: string) => {
     return {
       id: post.id, // ✅ added
       title: post.title,
+      slug: post.slug,
       category: post.category?.name ?? null,
       status: post.status,
       performance,
@@ -71,6 +73,7 @@ export const ultResult = async () => {
     select: {
       id: true, // ✅ added
       title: true,
+      slug: true,
       status: true,
       featured: true,
       publishedAt: true,
@@ -102,6 +105,7 @@ export const ultResult = async () => {
 
     return {
       id: post.id, // ✅ added
+      slug: post.slug,
       title: post.title,
       category: post.category?.name ?? null,
       status: post.status,

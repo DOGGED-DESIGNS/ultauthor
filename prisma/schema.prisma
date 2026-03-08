@@ -45,9 +45,9 @@ model Post {
   author User @relation("AuthorPosts", fields: [authorId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
   // ✅ do NOT cascade — keep posts if category deleted
-  categoryId String?
-  category   Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: Cascade)
-
+  categoryId String
+  // category   Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  category   Category @relation( fields: [categoryId],references: [id],onDelete: Restrict)
   tags     PostTag[]
   comments Comment[]  @relation("PostComments")
   views    PostView[]
@@ -135,8 +135,7 @@ model Subscriber {
   id                 String   @id @default(uuid())
   email              String   @unique
   name               String?
-  verified           Boolean  @default(true)
-  unsubscribeToken   String   @unique
+  verified           Boolean  @default(false)
   subscribedAt       DateTime @default(now())
   unsubscribedAt     DateTime?
 

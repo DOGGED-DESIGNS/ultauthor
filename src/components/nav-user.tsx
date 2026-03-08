@@ -25,6 +25,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import Link from "next/link";
 
 export function NavUser({
   user,
@@ -65,10 +66,12 @@ export function NavUser({
           >
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <Settings />
-                Account Settings
-              </DropdownMenuItem>
+              <Link href={"/dashboard/accountsettings"}>
+                <DropdownMenuItem>
+                  <Settings />
+                  Account Settings
+                </DropdownMenuItem>
+              </Link>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem>

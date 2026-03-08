@@ -63,7 +63,7 @@ export const { auth, handlers, signIn, signOut } = NextAuth({
   },
 
   jwt: {
-    maxAge: 60 * 60, // token expires in 1 hour
+    maxAge: 60 * 60 * 2, // token expires in 2 hour
   },
   ...authConfig,
 });

@@ -91,6 +91,8 @@ import {
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 export const schema = z.object({
   id: z.number(),
@@ -106,6 +108,8 @@ export const postPerformanceSchema = z.object({
   id: z.string(), // ✅ added
 
   title: z.string(),
+
+  slug: z.string(),
 
   category: z.string().nullable(),
 
@@ -335,7 +339,11 @@ export function DataTable({
       cell: ({ row }) => (
         <Badge
           variant="outline"
-          className="flex justify-center border-slate-700  text-center gap-1 px-1.5  [&_svg]:size-3"
+          className={cn(
+            "flex justify-center border-slate-700  text-center gap-1 px-1.5  [&_svg]:size-3",
+            row.original.status === "PUBLISHED" &&
+              "border-green-500 text-green-700",
+          )}
         >
           {row.original.status === "PUBLISHED" ? (
             <CheckCircle2Icon className="text-green-500 dark:text-green-400" />
@@ -413,7 +421,9 @@ export function DataTable({
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-32">
-            <DropdownMenuItem>View</DropdownMenuItem>
+            <DropdownMenuItem>
+              <Link href={`/dashboard/post/${row.original.slug}`}>View</Link>
+            </DropdownMenuItem>
             <DropdownMenuItem>Edit</DropdownMenuItem>
             <DropdownMenuItem
               className="text-red-600"

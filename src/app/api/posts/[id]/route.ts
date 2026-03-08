@@ -59,6 +59,17 @@ export async function DELETE(
       select: { id: true },
     });
 
+    // equivalient sql query
+
+    //     SELECT id
+    // FROM post
+    // WHERE id != :postId
+    // AND (
+    //     thumbnail = :imageUrl
+    //     OR content LIKE '%' || :imageUrl || '%'
+    // )
+    // LIMIT 1;
+
     if (!stillUsed) {
       keysToDelete.push(img.key);
       imageIdsToDelete.push(img.id);

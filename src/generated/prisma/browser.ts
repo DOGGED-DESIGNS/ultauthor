@@ -58,6 +58,16 @@ export type PostView = Prisma.PostViewModel
  */
 export type ApprovedAuthor = Prisma.ApprovedAuthorModel
 /**
+ * Model NewsletterSend
+ * 
+ */
+export type NewsletterSend = Prisma.NewsletterSendModel
+/**
+ * Model Subscriber
+ * 
+ */
+export type Subscriber = Prisma.SubscriberModel
+/**
  * Model Image
  * 
  */

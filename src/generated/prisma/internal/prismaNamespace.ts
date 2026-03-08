@@ -392,6 +392,8 @@ export const ModelName = {
   Comment: 'Comment',
   PostView: 'PostView',
   ApprovedAuthor: 'ApprovedAuthor',
+  NewsletterSend: 'NewsletterSend',
+  Subscriber: 'Subscriber',
   Image: 'Image',
   Account: 'Account',
   Session: 'Session',
@@ -411,7 +413,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "post" | "category" | "tag" | "postTag" | "comment" | "postView" | "approvedAuthor" | "image" | "account" | "session" | "verificationToken"
+    modelProps: "user" | "post" | "category" | "tag" | "postTag" | "comment" | "postView" | "approvedAuthor" | "newsletterSend" | "subscriber" | "image" | "account" | "session" | "verificationToken"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1007,6 +1009,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    NewsletterSend: {
+      payload: Prisma.$NewsletterSendPayload<ExtArgs>
+      fields: Prisma.NewsletterSendFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NewsletterSendFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsletterSendPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NewsletterSendFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsletterSendPayload>
+        }
+        findFirst: {
+          args: Prisma.NewsletterSendFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsletterSendPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NewsletterSendFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsletterSendPayload>
+        }
+        findMany: {
+          args: Prisma.NewsletterSendFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsletterSendPayload>[]
+        }
+        create: {
+          args: Prisma.NewsletterSendCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsletterSendPayload>
+        }
+        createMany: {
+          args: Prisma.NewsletterSendCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NewsletterSendCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsletterSendPayload>[]
+        }
+        delete: {
+          args: Prisma.NewsletterSendDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsletterSendPayload>
+        }
+        update: {
+          args: Prisma.NewsletterSendUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsletterSendPayload>
+        }
+        deleteMany: {
+          args: Prisma.NewsletterSendDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NewsletterSendUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NewsletterSendUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsletterSendPayload>[]
+        }
+        upsert: {
+          args: Prisma.NewsletterSendUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsletterSendPayload>
+        }
+        aggregate: {
+          args: Prisma.NewsletterSendAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNewsletterSend>
+        }
+        groupBy: {
+          args: Prisma.NewsletterSendGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NewsletterSendGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NewsletterSendCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NewsletterSendCountAggregateOutputType> | number
+        }
+      }
+    }
+    Subscriber: {
+      payload: Prisma.$SubscriberPayload<ExtArgs>
+      fields: Prisma.SubscriberFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SubscriberFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SubscriberFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload>
+        }
+        findFirst: {
+          args: Prisma.SubscriberFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SubscriberFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload>
+        }
+        findMany: {
+          args: Prisma.SubscriberFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload>[]
+        }
+        create: {
+          args: Prisma.SubscriberCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload>
+        }
+        createMany: {
+          args: Prisma.SubscriberCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SubscriberCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload>[]
+        }
+        delete: {
+          args: Prisma.SubscriberDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload>
+        }
+        update: {
+          args: Prisma.SubscriberUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload>
+        }
+        deleteMany: {
+          args: Prisma.SubscriberDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SubscriberUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SubscriberUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload>[]
+        }
+        upsert: {
+          args: Prisma.SubscriberUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload>
+        }
+        aggregate: {
+          args: Prisma.SubscriberAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSubscriber>
+        }
+        groupBy: {
+          args: Prisma.SubscriberGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SubscriberGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SubscriberCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SubscriberCountAggregateOutputType> | number
+        }
+      }
+    }
     Image: {
       payload: Prisma.$ImagePayload<ExtArgs>
       fields: Prisma.ImageFieldRefs
@@ -1438,6 +1588,30 @@ export const ApprovedAuthorScalarFieldEnum = {
 export type ApprovedAuthorScalarFieldEnum = (typeof ApprovedAuthorScalarFieldEnum)[keyof typeof ApprovedAuthorScalarFieldEnum]
 
 
+export const NewsletterSendScalarFieldEnum = {
+  id: 'id',
+  subscriberId: 'subscriberId',
+  campaignId: 'campaignId',
+  emailSentAt: 'emailSentAt',
+  opened: 'opened',
+  clicked: 'clicked'
+} as const
+
+export type NewsletterSendScalarFieldEnum = (typeof NewsletterSendScalarFieldEnum)[keyof typeof NewsletterSendScalarFieldEnum]
+
+
+export const SubscriberScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  name: 'name',
+  verified: 'verified',
+  subscribedAt: 'subscribedAt',
+  unsubscribedAt: 'unsubscribedAt'
+} as const
+
+export type SubscriberScalarFieldEnum = (typeof SubscriberScalarFieldEnum)[keyof typeof SubscriberScalarFieldEnum]
+
+
 export const ImageScalarFieldEnum = {
   id: 'id',
   url: 'url',
@@ -1723,6 +1897,8 @@ export type GlobalOmitConfig = {
   comment?: Prisma.CommentOmit
   postView?: Prisma.PostViewOmit
   approvedAuthor?: Prisma.ApprovedAuthorOmit
+  newsletterSend?: Prisma.NewsletterSendOmit
+  subscriber?: Prisma.SubscriberOmit
   image?: Prisma.ImageOmit
   account?: Prisma.AccountOmit
   session?: Prisma.SessionOmit

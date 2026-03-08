@@ -59,6 +59,8 @@ export const ModelName = {
   Comment: 'Comment',
   PostView: 'PostView',
   ApprovedAuthor: 'ApprovedAuthor',
+  NewsletterSend: 'NewsletterSend',
+  Subscriber: 'Subscriber',
   Image: 'Image',
   Account: 'Account',
   Session: 'Session',
@@ -175,6 +177,30 @@ export const ApprovedAuthorScalarFieldEnum = {
 } as const
 
 export type ApprovedAuthorScalarFieldEnum = (typeof ApprovedAuthorScalarFieldEnum)[keyof typeof ApprovedAuthorScalarFieldEnum]
+
+
+export const NewsletterSendScalarFieldEnum = {
+  id: 'id',
+  subscriberId: 'subscriberId',
+  campaignId: 'campaignId',
+  emailSentAt: 'emailSentAt',
+  opened: 'opened',
+  clicked: 'clicked'
+} as const
+
+export type NewsletterSendScalarFieldEnum = (typeof NewsletterSendScalarFieldEnum)[keyof typeof NewsletterSendScalarFieldEnum]
+
+
+export const SubscriberScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  name: 'name',
+  verified: 'verified',
+  subscribedAt: 'subscribedAt',
+  unsubscribedAt: 'unsubscribedAt'
+} as const
+
+export type SubscriberScalarFieldEnum = (typeof SubscriberScalarFieldEnum)[keyof typeof SubscriberScalarFieldEnum]
 
 
 export const ImageScalarFieldEnum = {

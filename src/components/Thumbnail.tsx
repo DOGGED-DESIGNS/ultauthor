@@ -14,12 +14,18 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 // import { createFeature } from "./action";
 import { Progress } from "@/components/ui/progress";
 
-export default function Thumbnail() {
+export default function Thumbnail({
+  onFile,
+  title,
+}: {
+  onFile: (val: File | null) => void;
+  title?: string;
+}) {
   const [preview, setPreview] = useState<string | null>(null);
   const [file, setFile] = useState<File[] | null>(null);
   const [drag, setDrag] = useState(false);
   const [value, setValue] = useState("");
-  const [progress, setProgress] = useState(0);
+
   const [disable, setDisable] = useState(false);
 
   //   const { mutate, isPending } = useMutation({
@@ -36,30 +42,30 @@ export default function Thumbnail() {
   //     },
   //   });
 
-  //   const { startUpload, isUploading } = useUploadThing("imageUploader", {
-  //     onClientUploadComplete: ([data]) => {
-  //       const url = data.ufsUrl;
-  //   this is when i would send the url to store in the database
-  //       mutate({ name: value, url: url });
-  //       setDisable(false);
-  //     },
-  //     onUploadProgress: (progress) => {
-  //       setProgress(progress);
-  //     },
-  //   });
+  // const { startUpload, isUploading } = useUploadThing("imageUploader", {
+  //   onClientUploadComplete: ([data]) => {
+  //     const url = data.ufsUrl;
+  // // this is when i would send the url to store in the database
+  //     mutate({ name: value, url: url });
+  //     setDisable(false);
+  //   },
+  //   onUploadProgress: (progress) => {
+  //     setProgress(progress);
+  //   },
+  // });
 
-  //   const handleSubmit = () => {
-  //     setDisable(true);
-  //     const valve = value.trim();
-  //     const f = file;
+  // const handleSubmit = () => {
+  //   setDisable(true);
+  //   const valve = value.trim();
+  //   const f = file;
 
-  //     if (!!valve && !!f) {
-  //       startUpload(f, { user: undefined });
-  //     } else {
-  //       toast.error("fill all form fields");
-  //       setDisable(false);
-  //     }
-  //   };
+  //   if (!!valve && !!f) {
+  //     startUpload(f, { user: undefined });
+  //   } else {
+  //     toast.error("fill all form fields");
+  //     setDisable(false);
+  //   }
+  // };
 
   const { getRootProps, getInputProps } = useDropzone({
     accept: {
@@ -75,9 +81,10 @@ export default function Thumbnail() {
     },
     onDropAccepted(files, event) {
       const f = files[0];
-      console.log(file);
+      console.log(files);
       setPreview(URL.createObjectURL(f));
       setFile(files);
+      onFile(f);
       toast.success("your file was accepted proceed to upload");
 
       setDrag(false);
@@ -93,7 +100,7 @@ export default function Thumbnail() {
         <div
           className={cn(
             "flex-1 w-full p-4 flex items-center justify-center bg-slate-200 rounded-xl",
-            { "bg-slate-900": drag }
+            { "bg-slate-900": drag },
           )}
           {...getRootProps()}
         >
@@ -104,7 +111,7 @@ export default function Thumbnail() {
           <div className="cursor-pointer">
             <ImageDown className="text-zinc-500  m-auto w-6 h-6 my-2" />
             <p className="p select-none text-center text-zinc-500">
-              Upload Post Thumbnail
+              {title ? title : " Upload Post Thumbnail"}
             </p>
           </div>
         </div>

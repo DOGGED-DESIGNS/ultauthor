@@ -1,23 +1,15 @@
 "use client";
-import { Category } from "@/app/generated/prisma/client";
+import { Category } from "@/generated/prisma/client";
 import { SimpleEditor } from "@/components/tiptap-templates/simple/simple-editor";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useForm } from "@tanstack/react-form";
-import { Loader2, SunIcon } from "lucide-react";
-import "react-quill/dist/quill.snow.css";
+import { Loader2 } from "lucide-react";
+// import "react-quill/dist/quill.snow.css";
 
 import Tags from "@/components/Tags";
 import Thumbnail from "@/components/Thumbnail";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import {
   Field,
   FieldError,
@@ -34,12 +26,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Separator } from "@/components/ui/separator";
-import { SidebarTrigger } from "@/components/ui/sidebar";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 import z from "zod";
+import { useUploadThing } from "@/lib/uploadthing";
+import { fileHashCompresser } from "@/lib/compresser";
 
 export default function Make({
   category,
@@ -51,8 +43,11 @@ export default function Make({
   // usestate
 
   const [tags, setTags] = useState<string[]>([]);
-
+  const [file, setFile] = useState<File | null>(null);
+  const [progress, setProgress] = useState(0);
   const [editor, setEditor] = useState<string>("");
+  const [loading, setLoading] = useState<boolean>(false);
+
   // end of use state
 
   // add tags
@@ -68,6 +63,15 @@ export default function Make({
 
   const removeTags = (value: string) => {
     setTags((prev) => prev.filter((i) => i !== value));
+  };
+
+  // start upload url
+  // i need the file to be set to start the uploading
+
+  const onFilechange = (file: File | null) => {
+    setFile(file);
+
+    console.log(file);
   };
 
   const formSchema = z.object({
@@ -90,6 +94,10 @@ export default function Make({
     thumbnail: string;
     status: "DRAFT" | "PUBLISHED";
   };
+
+  type PostMutationInput = dataType & {
+    file: File;
+  };
   const handleSubmit = async (data: dataType) => {
     const res = await fetch("/api/make", {
       method: "POST",
@@ -107,15 +115,33 @@ export default function Make({
 
   const { mutate, isPending } = useMutation({
     mutationKey: ["post-form"],
-    mutationFn: async (data: dataType) => {
-      return await handleSubmit(data);
+
+    mutationFn: async (data: PostMutationInput) => {
+      const { file, ...postData } = data;
+
+      // compress + deduplicate
+      const mainUrl = await fileHashCompresser(file);
+
+      if (!mainUrl) {
+        throw new Error("something went terribly wrong");
+      }
+
+      const payload: dataType = {
+        ...postData,
+        thumbnail: mainUrl,
+      };
+
+      await handleSubmit(payload);
     },
+
     onSuccess: () => {
-      toast.success("POST UPLOADDED SUCCESSFULLY");
+      toast.success("POST UPLOADED SUCCESSFULLY");
     },
-    onError: () => {
+
+    onError: (error) => {
+      console.log(error);
       toast.error(
-        " SOMETHING WENT WRONG WHILE TRYING TO POST PLEASE MAKE SURE YOU FILLED ALL FIELDS ",
+        "SOMETHING WENT WRONG WHILE TRYING TO POST. PLEASE MAKE SURE YOU FILLED ALL FIELDS",
       );
     },
   });
@@ -129,35 +155,58 @@ export default function Make({
     validators: {
       onSubmit: formSchema,
     },
-    onSubmit: ({ value }) => {
+    onSubmit: async ({ value }) => {
       //  upload thi thumbnail check if there is file inside
-      const thumbUrl = "/Achraf.jpeg";
-      const author = user;
-      const status = "DRAFT";
+      // const thumbUrl = "/Achraf.jpeg";
+      try {
+        // const mainUrl = await fileHashCompresser(file);
 
-      if (!tags.length) {
-        toast.error("please select at least one tag");
-        return;
+        if (!file) {
+          toast.error("UPLOAD THUMBNAIL");
+          return;
+        }
+        const author = user;
+        const status = "DRAFT";
+
+        if (!tags.length) {
+          toast.error("please select at least one tag");
+          return;
+        }
+        if (!editor) {
+          toast.error("Write a blog post");
+          return;
+        }
+
+        mutate({
+          author: user,
+          title: value.Title,
+          summary: value.Summary,
+          category: value.Category,
+          content: editor,
+          status: "DRAFT",
+          tags,
+          thumbnail: "",
+          file, // thumbnail file
+        });
+
+        // mutate({
+        //   author,
+        //   thumbnail: mainUrl,
+        //   title: value.Title,
+        //   summary: value.Summary,
+        //   category: value.Category,
+        //   content: editor,
+        //   status,
+        //   tags: tags,
+        // });
+
+        // but the url inside the handle form
+
+        // tags, content, content, author, status
+      } catch (err) {
+        console.log(err);
+        toast.error("SOMETHING WENT WRONG");
       }
-      if (!editor) {
-        toast.error("Write a blog post");
-        return;
-      }
-
-      mutate({
-        author,
-        thumbnail: thumbUrl,
-        title: value.Title,
-        summary: value.Summary,
-        category: value.Category,
-        content: editor,
-        status,
-        tags: tags,
-      });
-
-      // but the url inside the handle form
-
-      // tags, content, content, author, status
     },
   });
   return (
@@ -246,12 +295,11 @@ export default function Make({
           </div>
 
           <div className="mb-4">
-            <Thumbnail />
-            <Progress value={0} className=" h-2   " />
+            <Thumbnail onFile={onFilechange} />
+            {/* <Progress value={0} className=" h-2   " /> */}
           </div>
 
-          <div className="  border">
-            {/* <Editor /> */}
+          <div className=" h-[350px] border grid gap-6">
             <SimpleEditor content={editor} onChange={onChange} />
           </div>
 
